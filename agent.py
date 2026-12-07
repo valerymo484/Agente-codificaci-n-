@@ -13,7 +13,7 @@ from google import genai
 from google.genai import types
 
 # Puedes cambiar el modelo con la variable de entorno GEMINI_MODEL
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 RUN_TIMEOUT = 15  # segundos máximos por ejecución
 MAX_OUTPUT = 4000  # caracteres máximos devueltos al modelo
 
