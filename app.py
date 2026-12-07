@@ -64,7 +64,11 @@ if prompt := st.chat_input("Describe la tarea de programación..."):
     st.session_state.messages.append({"role": "assistant", "content": answer, "trace": trace})
 
 # Archivos generados por el agente
-files = sorted(p for p in agent.workspace.rglob("*") if p.is_file())
+files = sorted(
+    p
+    for p in agent.workspace.rglob("*")
+    if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
+)
 if files:
     st.divider()
     st.subheader("📁 Archivos generados")
